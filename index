@@ -1,0 +1,173 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from "framer-motion";
+import { 
+  ChefHat, TrendingUp, Leaf, GraduationCap, ArrowRight, 
+  ShieldCheck, Globe, Users, BarChart3, Search, PenTool, Rocket 
+} from "lucide-react";
+
+// --- COMPONENTE DE ROADMAP INTERACTIVO ---
+const Roadmap = () => {
+  const [activeStep, setActiveStep] = useState(0);
+  const steps = [
+    {
+      title: "Auditoría de Inmersión",
+      desc: "Identificamos fugas invisibles en tu facturación y operación actual.",
+      icon: <Search />,
+      image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80"
+    },
+    {
+      title: "Ingeniería & I+D",
+      desc: "Estandarizamos tus recetas en los laboratorios de la USB Cali.",
+      icon: <PenTool />,
+      image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&q=80"
+    },
+    {
+      title: "Pilotaje Real",
+      desc: "Entrenamos a tu equipo 'in-situ' bajo estándares académicos.",
+      icon: <Rocket />,
+      image: "https://images.unsplash.com/photo-1590577976322-3d2d6e213005?auto=format&fit=crop&q=80"
+    }
+  ];
+
+  return (
+    <div className="grid lg:grid-cols-2 gap-12 items-center py-12">
+      <div className="space-y-4">
+        {steps.map((step, index) => (
+          <div 
+            key={index}
+            onMouseEnter={() => setActiveStep(index)}
+            className={`p-6 rounded-2xl cursor-pointer transition-all border-2 ${activeStep === index ? 'border-[#F58220] bg-orange-50' : 'border-transparent bg-slate-50'}`}
+          >
+            <div className="flex items-center gap-4">
+              <div className={`${activeStep === index ? 'text-[#F58220]' : 'text-slate-400'}`}>{step.icon}</div>
+              <h3 className="font-bold uppercase text-sm tracking-tighter">{step.title}</h3>
+            </div>
+            {activeStep === index && <p className="text-xs text-slate-600 mt-2">{step.desc}</p>}
+          </div>
+        ))}
+      </div>
+      <div className="relative h-64 lg:h-96 rounded-[2rem] overflow-hidden shadow-xl">
+        <AnimatePresence mode="wait">
+          <motion.img 
+            key={activeStep}
+            src={steps[activeStep].image}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+};
+
+// --- PÁGINA PRINCIPAL ---
+export default function ConsultorioUSB() {
+  return (
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-orange-100">
+      {/* Navbar */}
+      <nav className="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b px-6 py-4 flex justify-between items-center">
+        <div className="flex items-center gap-2">
+          <div className="bg-[#F58220] p-1.5 rounded text-white font-black text-xl">USB</div>
+          <div className="flex flex-col border-l pl-2 border-slate-200">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 leading-none">Consultorio</span>
+            <span className="text-xs font-black text-black leading-none">Gastronómico</span>
+          </div>
+        </div>
+        <button className="bg-black text-white px-5 py-2 rounded-full text-[10px] font-bold uppercase hover:bg-[#F58220] transition-all shadow-lg shadow-orange-100">
+          Agendar Auditoría
+        </button>
+      </nav>
+
+      {/* Hero */}
+      <section className="pt-32 pb-20 px-6 max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }}>
+            <span className="text-[#F58220] font-bold text-xs uppercase tracking-[0.3em]">Cali · Campus Pance</span>
+            <h1 className="text-6xl md:text-8xl font-black leading-[0.85] my-6 tracking-tighter">
+              CIENCIA <br /> PARA TU <br /> <span className="text-[#F58220]">COCINA.</span>
+            </h1>
+            <p className="text-lg text-slate-500 max-w-md mb-8">
+              Transformamos la pasión en rentabilidad medible mediante ingeniería de costos y el respaldo de la <strong>Universidad de San Buenaventura Cali.</strong>
+            </p>
+            <div className="flex items-center gap-6">
+              <button className="bg-[#F58220] text-white px-8 py-4 rounded-xl font-bold hover:scale-105 transition-transform">Inicia Hoy</button>
+              <div className="text-[10px] uppercase font-bold text-slate-400 border-l pl-4 border-orange-500">
+                Basado en <br /> Economía Circular
+              </div>
+            </div>
+          </motion.div>
+          
+          <div className="grid grid-cols-2 gap-4">
+            <div className="bg-slate-100 h-80 rounded-[3rem] overflow-hidden shadow-2xl">
+              <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d" className="w-full h-full object-cover grayscale" alt="Cocina USB" />
+            </div>
+            <div className="space-y-4">
+              <div className="bg-black h-40 rounded-[2.5rem] p-6 text-white flex flex-col justify-end">
+                <span className="text-3xl font-black text-[#F58220]">+22%</span>
+                <span className="text-[10px] uppercase opacity-50 font-bold">Ahorro en Mermas</span>
+              </div>
+              <div className="bg-orange-100 h-36 rounded-[2.5rem] flex items-center justify-center text-[#F58220]">
+                <TrendingUp size={40} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bento Grid Services */}
+      <section className="bg-slate-50 py-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-black mb-12 uppercase tracking-tighter italic">Nuestras Soluciones <span className="text-orange-500">360°</span></h2>
+          <div className="grid md:grid-cols-3 gap-6 text-white">
+            <div className="md:col-span-2 bg-white p-10 rounded-[2.5rem] border border-slate-200 text-slate-900 shadow-sm hover:shadow-xl transition-all">
+              <BarChart3 className="text-[#F58220] mb-6" size={40} />
+              <h3 className="text-3xl font-bold mb-4">Arquitectura de Costos</h3>
+              <p className="text-slate-500 text-sm max-w-md italic leading-relaxed">Optimizamos tu estructura financiera desde la compra al proveedor hasta el plato final, eliminando fugas invisibles.</p>
+            </div>
+            <div className="bg-black p-10 rounded-[2.5rem] flex flex-col justify-between">
+              <Leaf className="text-[#F58220]" size={40} />
+              <h3 className="text-xl font-bold leading-tight">Gestión de Residuos & Sostenibilidad</h3>
+            </div>
+            <div className="bg-[#F58220] p-10 rounded-[2.5rem]">
+              <Users size={40} className="mb-4" />
+              <h3 className="text-xl font-bold leading-tight">Cultura & Liderazgo Franciscano</h3>
+              <p className="text-xs mt-4 opacity-80">Profesionalizamos tu equipo para reducir la rotación.</p>
+            </div>
+            <div className="md:col-span-2 bg-slate-900 p-10 rounded-[2.5rem] flex flex-col md:flex-row justify-between items-center">
+              <div className="max-w-xs">
+                <Globe className="text-[#F58220] mb-4" />
+                <h3 className="text-2xl font-bold italic">Hub Gastronómico Cali</h3>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">Conexión directa con el Festival Cali Cocina y proveedores locales del Valle.</p>
+              </div>
+              <div className="bg-white/10 p-4 rounded-2xl backdrop-blur-sm mt-6 md:mt-0">
+                <ShieldCheck className="text-[#F58220]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Roadmap Interactivo */}
+      <section className="py-24 px-6 max-w-7xl mx-auto">
+        <Roadmap />
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-black text-white py-16 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/10 pt-10">
+          <div className="flex items-center gap-3">
+            <div className="bg-[#F58220] px-2 py-1 rounded font-bold">USB</div>
+            <span className="text-[10px] uppercase tracking-widest font-bold">Facultad de Arquitectura, Arte y Diseño</span>
+          </div>
+          <div className="text-[10px] text-slate-500 uppercase tracking-tighter">
+            © 2026 Consultorio Gastronómico USB Cali · Institución acreditada en alta calidad
+          </div>
+          <div className="flex gap-4">
+             <button className="text-white hover:text-orange-500 font-bold text-xs uppercase">LinkedIn</button>
+             <button className="text-white hover:text-orange-500 font-bold text-xs uppercase">Instagram</button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
